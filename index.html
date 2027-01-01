@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>happy 29th feb, pixel story edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Silkscreen:wght@400;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-pixel-theme="pink">
+  <audio id="bgMusic" src="assets/happy_birthday.mp3" loop preload="metadata"></audio>
+
+  <div class="top-switch" role="group" aria-label="theme and music controls">
+    <button type="button" class="mode-btn active" data-set-theme="pink">pink pixel</button>
+    <button type="button" class="mode-btn" data-set-theme="blue">blue pixel</button>
+    <button type="button" id="musicBtn" class="mode-btn music-pill" aria-label="toggle music">music off</button>
+  </div>
+
+  <div class="pixel-win">
+    <div class="win-header">
+      <span>bday_29.exe</span>
+      <span class="win-dots" aria-hidden="true">
+        <span class="win-dot"></span>
+        <span class="win-dot"></span>
+        <span class="win-dot"></span>
+      </span>
+    </div>
+
+    <div class="win-body">
+      <!-- Scene 1: Start -->
+      <section class="scene active" data-scene="0">
+        <div class="start-grid">
+          <div class="polaroid" style="padding:12px 10px 8px;">
+            <img src="assets/pixel_boy.png" alt="pixel character" class="polaroid-boy" />
+            <span>feb 29 club</span>
+          </div>
+          <div>
+            <h1 class="pixel-heading">happy 29th feb!<br />lil surprise for u</h1>
+            <p class="soft-sub">no quiz, no stress, just a lil chat &amp; a gift waiting inside for u</p>
+            <button type="button" id="startBtn" class="px-btn">start ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 2: Dialogue Chat -->
+      <section class="scene" data-scene="1">
+        <div class="dialog-stage">
+          <div class="avatar-col">
+            <img id="dialogAvatar" src="assets/pixel_boy.png" alt="pixel character" class="avatar-bob" />
+          </div>
+          <div class="speech-bubble" id="speechBubble" title="tap to continue">
+            <p class="speech-text"><span id="dialogText"></span><span class="cursor"></span></p>
+            <div class="dialog-footer">
+              <span id="dialogStep" class="step-tag">1 / 5</span>
+              <button type="button" id="dialogNextBtn" class="px-btn">next ▸</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Gift Box -> Cake Bow -->
+      <section class="scene center" data-scene="2">
+        <div id="boxStage">
+          <h2 class="pixel-heading">tap the box to open ur gift</h2>
+          <p class="soft-sub">go on, click it</p>
+          <button type="button" id="openBoxBtn" class="clean-btn" aria-label="open gift box">
+            <img src="assets/gift_box.png" alt="pink ribbon gift box" class="clean-img" />
+          </button>
+        </div>
+
+        <div id="cakeStage" class="hidden">
+          <h2 class="pixel-heading">make a wish &amp; tap the cake</h2>
+          <p class="soft-sub">tap the cake for confetti</p>
+          <button type="button" id="cakeBtn" class="clean-btn" aria-label="tap birthday cake">
+            <img src="assets/cake_bow.png" alt="pink bow birthday cake" class="clean-img" />
+          </button>
+          <div class="row">
+            <button type="button" id="wishPopBtn" class="px-btn ghost">make a wish</button>
+            <button type="button" class="px-btn" data-go="3">see ur gift ▸</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4: Plushie Reveal -->
+      <section class="scene center" data-scene="3">
+        <h2 class="pixel-heading">its a lil plushie for u</h2>
+        <img src="assets/1000441937.jpg" alt="cute plushie keychain" class="plushie-img" />
+        <p class="soft-sub">tbh he looks tough af<br />but he’s guarding ur whole bday vibe rn</p>
+        <div class="row">
+          <button type="button" id="moreConfetti" class="px-btn ghost">confetti</button>
+          <button type="button" class="px-btn" data-go="4">read letter ▸</button>
+        </div>
+      </section>
+
+      <!-- Scene 5: Typewriter Letter + 4 Coupons -->
+      <section class="scene" data-scene="4">
+        <h2 class="pixel-heading center">happy early bday</h2>
+        <div id="letterPaper" class="letter-paper"></div>
+        <div class="row" style="margin-bottom:12px;">
+          <button type="button" id="skipTypeBtn" class="px-btn ghost">show full text</button>
+        </div>
+        <div id="couponsGrid" class="coupons-grid"></div>
+        <div class="row">
+          <button type="button" class="px-btn" data-go="5">wish jar ▸</button>
+        </div>
+      </section>
+
+      <!-- Scene 6: Countdown & Wish Jar -->
+      <section class="scene" data-scene="5">
+        <div class="center" style="margin-bottom:10px;">
+          <div class="kitties-row">
+            <img src="assets/kitty_bunny.png" alt="bunny kitty" class="kitty-bunny" />
+            <img src="assets/kitty_music.png" alt="music kitty" class="kitty-music" />
+          </div>
+          <h2 class="pixel-heading" style="margin-top:4px;">ur 2027 wish jar</h2>
+        </div>
+
+        <div class="cd-grid">
+          <div class="cd-box">
+            <small>ur bday eve this yr</small>
+            <div style="font-weight:700;">feb 28, 2027</div>
+            <div id="cd27" class="cd-time">...</div>
+            <small>we’re calling it officially urs</small>
+          </div>
+          <div class="cd-box">
+            <small>next real leap bday</small>
+            <div style="font-weight:700;">feb 29, 2028</div>
+            <div id="cd28" class="cd-time">...</div>
+            <small>when the calendar catches up</small>
+          </div>
+        </div>
+
+        <form id="wishForm" class="wish-form">
+          <input id="wishInput" type="text" maxlength="120" placeholder="drop whatever u wanna manifest..." />
+          <button type="submit" class="px-btn">save</button>
+        </form>
+        <div id="wishList"></div>
+        <p id="wishEmpty" class="soft-sub center" style="margin:6px 0;">no wishes in the jar yet<br />drop ur first one above</p>
+
+        <div class="row">
+          <button type="button" class="px-btn ghost" data-go="0">replay ↺</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
