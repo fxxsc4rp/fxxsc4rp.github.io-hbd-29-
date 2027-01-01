@@ -1,7 +1,9 @@
 (function () {
+  const pixelWin = document.getElementById('pixelWin');
   const scenes = Array.from(document.querySelectorAll('.scene'));
   function showScene(i) {
     scenes.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    if (pixelWin) pixelWin.classList.toggle('win-wide', i === 4);
     if (i === 1) startDialogue(0);
     if (i === 4) startLetterTyping();
   }
@@ -153,9 +155,11 @@
   function startLetterTyping() {
     if (lTimer) clearInterval(lTimer);
     letterPaper.textContent = '';
+    letterPaper.scrollTop = 0;
     let i = 0;
     lTimer = setInterval(() => {
       letterPaper.textContent += fullLetter[i];
+      letterPaper.scrollTop = letterPaper.scrollHeight;
       i++;
       if (i >= fullLetter.length) clearInterval(lTimer);
     }, 18);
@@ -163,6 +167,7 @@
   document.getElementById('skipTypeBtn').addEventListener('click', () => {
     if (lTimer) clearInterval(lTimer);
     letterPaper.textContent = fullLetter;
+    letterPaper.scrollTop = 0;
   });
 
   // Coupons

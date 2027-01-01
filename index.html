@@ -19,7 +19,7 @@
     <button type="button" id="musicBtn" class="mode-btn music-pill" aria-label="toggle music">music off</button>
   </div>
 
-  <div class="pixel-win">
+  <div class="pixel-win" id="pixelWin">
     <div class="win-header">
       <span>bday_29.exe</span>
       <span class="win-dots" aria-hidden="true">
@@ -98,13 +98,19 @@
       <!-- Scene 5: Typewriter Letter + 4 Coupons -->
       <section class="scene" data-scene="4">
         <h2 class="pixel-heading center">happy early bday</h2>
-        <div id="letterPaper" class="letter-paper"></div>
-        <div class="row" style="margin-bottom:12px;">
-          <button type="button" id="skipTypeBtn" class="px-btn ghost">show full text</button>
-        </div>
-        <div id="couponsGrid" class="coupons-grid"></div>
-        <div class="row">
-          <button type="button" class="px-btn" data-go="5">wish jar ▸</button>
+        <div class="letter-layout">
+          <div class="letter-col">
+            <div id="letterPaper" class="letter-paper"></div>
+            <div class="row" style="margin-top:8px;">
+              <button type="button" id="skipTypeBtn" class="px-btn ghost">show full text</button>
+            </div>
+          </div>
+          <div class="coupons-col">
+            <div id="couponsGrid" class="coupons-grid"></div>
+            <div class="row" style="margin-top:8px;">
+              <button type="button" class="px-btn" data-go="5">wish jar ▸</button>
+            </div>
+          </div>
         </div>
       </section>
 
